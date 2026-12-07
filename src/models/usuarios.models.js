@@ -17,13 +17,13 @@ export async function buscarUsuarioPorId(id) {
     return colecao().findOne({ _id: new ObjectId(id) });
 }
 // Inserir
-export async function inserir (usuario){
+export async function criarUsuario (usuario){
   const usuarios = await colecao();
   const resultado = await usuarios.insertOne(usuario);
 }
 
 // Atualizar
-export async function atualizar (id, dados) {
+export async function atualizarUsuario (id, dados) {
   if (!ObjectId.isValid(id)){
     return false;
   }
@@ -33,7 +33,7 @@ export async function atualizar (id, dados) {
 }
 
 // Remover
-export async function remover(id) {
+export async function deletarUsuario(id) {
   if (!ObjectId.isValid(id)) {
     return false;
   }

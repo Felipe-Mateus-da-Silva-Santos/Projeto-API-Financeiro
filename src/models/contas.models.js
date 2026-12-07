@@ -17,14 +17,14 @@ export async function buscarContaPorId(id) {
 }
 
 // CREATE
-export async function inserir(conta) {
+export async function criarConta(conta) {
   const resultado = await colecao().insertOne(conta);
   return resultado.insertedId;
 }
 
 
 // UPDATE
-export async function atualizar(id, campos) {
+export async function atualizarConta(id, campos) {
   if (!ObjectId.isValid(id)) {
     return false;
   }
@@ -33,7 +33,7 @@ export async function atualizar(id, campos) {
 }
 
 // DELETE
-export async function remover(id) {
+export async function deletarConta(id) {
   if (!ObjectId.isValid(id)) {
     return false;
   }

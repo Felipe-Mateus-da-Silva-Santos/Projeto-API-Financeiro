@@ -17,7 +17,7 @@ export async function buscarLancamentoPorId(id) {
 }
 
 // CREATE
-export async function inserir(lancamento) {
+export async function criarLancamento(lancamento) {
   const resultado = await colecao().insertOne(lancamento);
   return resultado.insertedId;
 }
