@@ -7,16 +7,16 @@ import {
 } from "../services/usuarios.services.js";
 
 // READ
-export function listar(req, res) {
-  const usuarios = obterUsuarios();
+export async function listar(req, res) {
+  const usuarios = await obterUsuarios();
 
   res.json(usuarios);
 }
 
-export function buscarPorId(req, res) {
-  const id = Number(req.params.id);
+export async function buscarPorId(req, res) {
+  const id = req.params.id;
 
-  const usuario = obterUsuarioPorId(id);
+  const usuario = await obterUsuarioPorId(id);
 
   if (!usuario) {
     return res.status(404).json({
@@ -28,10 +28,10 @@ export function buscarPorId(req, res) {
 }
 
 // CREATE
-export function criar(req, res) {
+export async function criar(req, res) {
   const { nome, email } = req.body;
 
-  const resultado = cadastrarUsuario(nome, email);
+  const resultado = await cadastrarUsuario(nome, email);
 
   if (resultado.erro) {
     return res.status(400).json({
@@ -43,11 +43,11 @@ export function criar(req, res) {
 }
 
 // UPDATE
-export function atualizar(req, res) {
-  const id = Number(req.params.id);
+export async function atualizar(req, res) {
+  const id = req.params.id;
   const { nome, email } = req.body;
 
-  const resultado = editarUsuario(id, nome, email);
+  const resultado = await editarUsuario(id, nome, email);
 
   if (resultado.naoEncontrado) {
     return res.status(404).json({
@@ -65,10 +65,10 @@ export function atualizar(req, res) {
 }
 
 // DELETE
-export function excluir(req, res) {
-  const id = Number(req.params.id);
+export async function excluir(req, res) {
+  const id = req.params.id;
 
-  const removido = removerUsuario(id);
+  const removido = await removerUsuario(id);
 
   if (!removido) {
     return res.status(404).json({

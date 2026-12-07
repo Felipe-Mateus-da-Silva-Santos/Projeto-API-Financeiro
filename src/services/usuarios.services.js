@@ -7,16 +7,16 @@ import {
 } from "../models/usuarios.models.js";
 
 // READ
-export function obterUsuarios() {
+export async function obterUsuarios() {
   return listarUsuarios();
 }
 
-export function obterUsuarioPorId(id) {
+export async function obterUsuarioPorId(id) {
   return buscarUsuarioPorId(id);
 }
 
 // CREATE
-export function cadastrarUsuario(nome, email) {
+export async function cadastrarUsuario(nome, email) {
   if (
     !nome ||
     typeof nome !== "string" ||
@@ -30,7 +30,8 @@ export function cadastrarUsuario(nome, email) {
     };
   }
 
-  const emailExiste = listarUsuarios().find(
+  const usuarios = await listarUsuarios();
+  const emailExiste = usuarios.find(
     (usuario) =>
       usuario.email.toLocaleLowerCase() === email.trim().toLocaleLowerCase(),
   );
@@ -41,14 +42,14 @@ export function cadastrarUsuario(nome, email) {
     };
   }
 
-  const novoUsuario = criarUsuario(nome, email);
+  const novoUsuario = await criarUsuario({ nome: nome.trim(), email: email.trim() });
 
   return { usuario: novoUsuario };
 }
 
 // UPDATE
-export function editarUsuario(id, nome, email) {
-  const usuario = buscarUsuarioPorId(id);
+export async function editarUsuario(id, nome, email) {
+  const usuario = await buscarUsuarioPorId(id);
 
   if (!usuario) {
     return { naoEncontrado: true };
@@ -65,8 +66,11 @@ export function editarUsuario(id, nome, email) {
     };
   }
 
-  const emailExiste = listarUsuarios().find(
-    (u) => u.email.toLowerCase() === email.trim().toLowerCase() && u.id !== id,
+  const usuarios = await listarUsuarios();
+  const emailExiste = usuarios.find(
+    (u) =>
+      u.email.toLowerCase() === email.trim().toLowerCase() &&
+      u._id.toString() !== id,
   );
 
   if (emailExiste) {
@@ -75,12 +79,15 @@ export function editarUsuario(id, nome, email) {
     };
   }
 
-  const usuarioAtualizado = atualizarUsuario(id, nome, email);
+  const usuarioAtualizado = await atualizarUsuario(id, {
+    nome: nome.trim(),
+    email: email.trim(),
+  });
 
   return { usuario: usuarioAtualizado };
 }
 
 // DELETE
-export function removerUsuario(id) {
+export async function removerUsuario(id) {
   return deletarUsuario(id);
 }

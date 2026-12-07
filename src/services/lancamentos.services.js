@@ -7,16 +7,16 @@ import {
 import { buscarContaPorId, listarContas } from "../models/contas.models.js";
 
 // READ
-export function obterLancamentos() {
+export async function obterLancamentos() {
   return listarLancamentos();
 }
 
-export function obterLancamentoPorId(id) {
+export async function obterLancamentoPorId(id) {
   return buscarLancamentoPorId(id);
 }
 
 // CREATE
-export function cadastrarLancamento(
+export  async function cadastrarLancamento(
   tipo,
   descricao,
   valor,
@@ -138,8 +138,8 @@ export function filtrarLancamentos({
 }
 
 // RESUMO / TOTAL
-export function obterTotalLancamentos(filtros) {
-  const resultado = filtrarLancamentos(filtros);
+export async function obterTotalLancamentos(filtros) {
+  const resultado = await filtrarLancamentos(filtros);
 
   if (resultado.erro) {
     return resultado;

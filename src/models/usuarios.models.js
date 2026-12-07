@@ -18,8 +18,8 @@ export async function buscarUsuarioPorId(id) {
 }
 // Inserir
 export async function criarUsuario (usuario){
-  const usuarios = await colecao();
-  const resultado = await usuarios.insertOne(usuario);
+  const resultado = await colecao().insertOne(usuario);
+  return { _id: resultado.insertedId, ...usuario };
 }
 
 // Atualizar

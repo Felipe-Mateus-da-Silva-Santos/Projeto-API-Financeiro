@@ -11,16 +11,16 @@ import { buscarUsuarioPorId } from "../models/usuarios.models.js";
 import { listarLancamentos } from "../models/lancamentos.models.js";
 
 // READ
-export function obterContas() {
+export async function obterContas() {
   return listarContas();
 }
 
-export function obterContaPorId(id) {
+export async function obterContaPorId(id) {
   return buscarContaPorId(id);
 }
 
 // CREATE
-export function cadastrarConta(nome, tipo, saldoInicial, idUsuario) {
+export async function cadastrarConta(nome, tipo, saldoInicial, idUsuario) {
   if (typeof nome !== "string" || !nome.trim()) {
     return { erro: "O nome da conta é obrigatório" };
   }
@@ -39,13 +39,13 @@ export function cadastrarConta(nome, tipo, saldoInicial, idUsuario) {
     };
   }
 
-  const usuarioExiste = buscarUsuarioPorId(idUsuario);
+  const usuarioExiste = await buscarUsuarioPorId(idUsuario);
 
   if (!usuarioExiste) {
     return { naoEncontrado: true };
   }
 
-  const quantidadeContas = listarContas().filter(
+  const quantidadeContas = (await listarContas()).filter(
     (conta) => conta.idUsuario === idUsuario,
   ).length;
 
@@ -55,14 +55,14 @@ export function cadastrarConta(nome, tipo, saldoInicial, idUsuario) {
     };
   }
 
-  const novaConta = criarConta(nome.trim(), tipo, saldoInicial, idUsuario);
+  const novaConta = await criarConta(nome.trim(), tipo, saldoInicial, idUsuario);
 
   return { conta: novaConta };
 }
 
 // UPDATE
-export function editarConta(id, nome, tipo) {
-  const conta = buscarContaPorId(id);
+export async function editarConta(id, nome, tipo) {
+  const conta = await buscarContaPorId(id);
 
   if (!conta) {
     return { naoEncontrado: true };
@@ -82,8 +82,8 @@ export function editarConta(id, nome, tipo) {
 }
 
 // DELETE
-export function removerConta(id) {
-  const conta = buscarContaPorId(id);
+export async function removerConta(id) {
+  const conta = await buscarContaPorId(id);
 
   if (!conta) {
     return { naoEncontrado: true };
