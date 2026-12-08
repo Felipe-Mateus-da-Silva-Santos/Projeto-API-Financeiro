@@ -9,10 +9,10 @@ import {
 import { obterUsuarioPorId } from "../services/usuarios.services.js";
 
 // READ
-export function listar(req, res) {
+export async function listar(req, res) {
   const { idUsuario } = req.query;
 
-  let resultado = obterContas();
+  let resultado = await obterContas();
 
   if (idUsuario !== undefined) {
     const id = Number(idUsuario);
@@ -23,7 +23,7 @@ export function listar(req, res) {
       });
     }
 
-    const usuarioExiste = obterUsuarioPorId(id);
+    const usuarioExiste = await obterUsuarioPorId(id);
 
     if (!usuarioExiste) {
       return res.status(404).json({
@@ -37,10 +37,10 @@ export function listar(req, res) {
   res.json(resultado);
 }
 
-export function buscarPorId(req, res) {
-  const id = Number(req.params.id);
+export async function buscarPorId(req, res) {
+  const id = req.params.id;
 
-  const conta = obterContaPorId(id);
+  const conta = await obterContaPorId(id);
 
   if (!conta) {
     return res.status(404).json({
@@ -52,10 +52,10 @@ export function buscarPorId(req, res) {
 }
 
 // CREATE
-export function criar(req, res) {
+export async function criar(req, res) {
   const { nome, tipo, saldoInicial, idUsuario } = req.body;
 
-  const resultado = cadastrarConta(nome, tipo, saldoInicial, idUsuario);
+  const resultado = await cadastrarConta(nome, tipo, saldoInicial, idUsuario);
 
   if (resultado.naoEncontrado) {
     return res.status(404).json({
@@ -77,11 +77,11 @@ export function criar(req, res) {
 }
 
 // UPDATE
-export function atualizar(req, res) {
-  const id = Number(req.params.id);
+export async function atualizar(req, res) {
+  const id = req.params.id;
   const { nome, tipo } = req.body;
 
-  const resultado = editarConta(id, nome, tipo);
+  const resultado = await editarConta(id, nome, tipo);
 
   if (resultado.naoEncontrado) {
     return res.status(404).json("Conta não encontrada");
@@ -97,10 +97,10 @@ export function atualizar(req, res) {
 }
 
 // DELETE
-export function excluir(req, res) {
+export async function excluir(req, res) {
   const id = Number(req.params.id);
 
-  const resultado = removerConta(id);
+  const resultado = await removerConta(id);
 
   if (resultado.naoEncontrado) {
     return res.status(404).json("Conta não encontrada");

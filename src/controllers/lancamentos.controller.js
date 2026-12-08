@@ -7,8 +7,8 @@ import {
 } from "../services/lancamentos.services.js";
 
 // READ
-export function listar(req, res) {
-  const resultado = filtrarLancamentos(req.query);
+export async function listar(req, res) {
+  const resultado = await filtrarLancamentos(req.query);
 
   if (resultado.erro) {
     return res.status(400).json({
@@ -16,17 +16,17 @@ export function listar(req, res) {
     });
   }
 
-  const lancamentosFiltrados = resultado.resultado;
+  const lancamentosFiltrados = await resultado.resultado;
 
   lancamentosFiltrados.sort((a, b) => new Date(b.data) - new Date(a.data));
 
   res.json(lancamentosFiltrados);
 }
 
-export function buscarPorId(req, res) {
+export async function buscarPorId(req, res) {
   const id = Number(req.params.id);
 
-  const lancamento = obterLancamentoPorId(id);
+  const lancamento = await obterLancamentoPorId(id);
 
   if (!lancamento) {
     return res.status(404).json({
@@ -38,10 +38,10 @@ export function buscarPorId(req, res) {
 }
 
 // CREATE
-export function criar(req, res) {
+export async function criar(req, res) {
   const { tipo, descricao, valor, categoria, data, idConta } = req.body;
 
-  const resultado = cadastrarLancamento(
+  const resultado = await cadastrarLancamento(
     tipo,
     descricao,
     valor,
@@ -66,8 +66,8 @@ export function criar(req, res) {
 }
 
 // RESUMO / TOTAL
-export function total(req, res) {
-  const resultado = obterTotalLancamentos(req.query);
+export async function total(req, res) {
+  const resultado = await obterTotalLancamentos(req.query);
 
   if (resultado.erro) {
     return res.status(400).json({
